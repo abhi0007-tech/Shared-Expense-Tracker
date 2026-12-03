@@ -1,0 +1,15 @@
+# Use an external persistent PostgreSQL database, e.g. Neon.
+# DATABASE_URL is supplied securely in Render; it is never stored in this file.
+services:
+  - type: web
+    name: shared-space
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SEED_DEMO
+        value: 'false'

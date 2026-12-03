@@ -1,0 +1,51 @@
+name: Verify Shared Space
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: kulfi
+          POSTGRES_PASSWORD: kulfi
+          POSTGRES_DB: kulfi_test
+        ports: ['5432:5432']
+        options: --health-cmd 'pg_isready -U kulfi' --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://kulfi:kulfi@localhost:5432/kulfi_test
+      SECRET_KEY: ci-only-secret-longer-than-32-characters
+      PYTHONPATH: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r backend/requirements.txt
+      - run: alembic -c backend/alembic.ini upgrade head
+      - run: alembic -c backend/alembic.ini downgrade base
+      - run: alembic -c backend/alembic.ini upgrade head
+      - run: pytest -q
+      - run: npm ci --prefix frontend
+      - run: npm run build --prefix frontend
+      - name: Start API for React integration test
+        run: |
+          uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/kulfi-api.log 2>&1 &
+          python - <<'PY'
+          import time, httpx
+          for attempt in range(30):
+              try:
+                  response = httpx.get('http://127.0.0.1:8000/api/health')
+                  response.raise_for_status()
+                  break
+              except httpx.HTTPError:
+                  time.sleep(1)
+          else:
+              raise RuntimeError('API did not become healthy')
+          PY
+      - run: npm test --prefix frontend

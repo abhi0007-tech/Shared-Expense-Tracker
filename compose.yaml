@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kulfi
+      POSTGRES_USER: kulfi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kulfi-local-only}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U kulfi -d kulfi']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    ports: ['127.0.0.1:5432:5432']
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://kulfi:${POSTGRES_PASSWORD:-kulfi-local-only}@db:5432/kulfi
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      SEED_DEMO: ${SEED_DEMO:-true}
+    ports: ['8000:8000']
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres-data:
