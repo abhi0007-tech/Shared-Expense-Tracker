@@ -33,3 +33,23 @@ main{margin-left:264px;width:calc(100% - 264px)}.topbar{background:white;height:
 .split-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f0f2fa;padding:5px;border:1px solid #e5e7f3;border-radius:11px;margin:0 0 21px}.split-methods button{background:transparent;color:#7a85a0;font-size:.875rem;min-height:43px;padding:8px 5px;border-radius:8px;font-weight:500}.split-methods button[aria-pressed=true]{color:#5557db;background:white;box-shadow:0 2px 7px #33406d12}.split-member{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f7}.split-member:last-child{border-bottom:0}.split-list .split-person{padding:0;min-width:0;overflow-wrap:anywhere;flex:1}.split-allocation{display:flex;align-items:center;gap:12px;flex-shrink:0}.split-allocation strong{min-width:68px;text-align:right;font-size:.8rem}.split-value{position:relative;width:100px}.split-value input{margin:0;min-height:40px;font-size:.875rem;padding:9px 30px 9px 9px;border-radius:8px;text-align:right;appearance:textfield;-moz-appearance:textfield}.split-value input::-webkit-inner-spin-button,.split-value input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.split-value>span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:.7rem;color:#8b94ad;pointer-events:none}.split-validation{font-size:.8rem!important;line-height:1.7;color:#b05060;margin:12px 0 21px}
 @media(max-width:480px){.split-member{flex-wrap:wrap;gap:10px}.split-allocation{margin-left:auto;gap:9px}.split-value{width:87px}.split-allocation strong{min-width:60px}.split-methods button{font-size:.8rem}}
 .auth-form .username-hint{font-size:.75rem;color:#8994aa;margin:-10px 0 21px;line-height:1.6}
+
+/* Keep the workspace focused on forms, lists, and balances. */
+.auth-layout{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 20px;background:#f3f5fa}
+.auth-layout>.brand{color:#24304a;font-size:1.25rem}
+.auth-layout>.brand .brand-accent{color:#596580}
+.auth-form{width:100%;max-width:420px;padding:32px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px #13265606}
+.auth-form>div{width:100%;max-width:none}
+.auth-form h1{font-size:1.6rem;letter-spacing:-.7px;margin:0}
+.auth-form form{margin-top:26px}
+.auth-form label{font-size:.875rem}
+.auth-form .auth-switch{margin:22px 0 0}
+.sidebar .profile{margin-top:auto}
+.sidebar nav{margin-bottom:28px}
+.page-heading h1,.section-heading h2{margin-bottom:0}
+.stat{padding-top:21px;padding-bottom:21px}
+.stat:after{display:none}
+.welcome h1{font-size:1.7rem;margin-bottom:26px}
+.split-validation:empty{margin:0 0 20px}
+@media(max-width:800px){.sidebar .profile{margin-top:0}.sidebar nav{margin-bottom:0}.page-heading>.group-id-button{margin-top:0}.stat{padding:16px 10px}.stat strong{font-size:clamp(.9rem,3.5vw,1.15rem)}.stat>div>span{font-size:.8rem}.page-heading h1{font-size:1.45rem}.auth-form{padding:28px 24px}.auth-layout{padding:28px 18px}.join-welcome{margin:0 0 0 10px}}
+@media(max-width:380px){.join-welcome{margin:12px 0 0}.welcome .primary,.welcome .secondary{width:100%}}

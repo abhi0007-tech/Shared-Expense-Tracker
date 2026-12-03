@@ -16,7 +16,7 @@ test('two independent React sessions: signup, group ID join, polling, claim, pur
  await user.type(qa.getByLabelText('Username'),`react-a-${suffix}`);
  await user.type(qa.getByLabelText('Password'),'fictional123');
  await user.click(qa.getByRole('button',{name:'Create your account'}));
- await waitFor(()=>expect(qa.getByText('Make room for together.')).toBeTruthy());
+ await waitFor(()=>expect(qa.getByRole('heading',{name:'Your groups'})).toBeTruthy());
  await user.click(qa.getAllByRole('button',{name:/Create a group/}).at(-1));
  let dialog=within(qa.getByRole('dialog'));
  await user.type(dialog.getByLabelText('Group name'),'React flow household');
@@ -25,7 +25,7 @@ test('two independent React sessions: signup, group ID join, polling, claim, pur
  const code=within(qa.getByRole('dialog')).getByLabelText('Group ID').value;
  expect(code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
  await user.click(within(qa.getByRole('dialog')).getByRole('button',{name:'Close dialog'}));
- await waitFor(()=>expect(qa.getByText('The shared shopping list')).toBeTruthy());
+ await waitFor(()=>expect(qa.getByRole('heading',{name:'Shopping list'})).toBeTruthy());
  await user.click(qa.getByRole('button',{name:'Group ID',exact:true}));
  expect(within(qa.getByRole('dialog')).getByLabelText('Group ID').value).toBe(code);
  await user.click(within(qa.getByRole('dialog')).getByRole('button',{name:'Close dialog'}));
@@ -37,12 +37,12 @@ test('two independent React sessions: signup, group ID join, polling, claim, pur
  await user.type(qb.getByLabelText('Username'),`react-b-${suffix}`);
  await user.type(qb.getByLabelText('Password'),'fictional123');
  await user.click(qb.getByRole('button',{name:'Create your account'}));
- await waitFor(()=>expect(qb.getByText('Make room for together.')).toBeTruthy());
+ await waitFor(()=>expect(qb.getByRole('heading',{name:'Your groups'})).toBeTruthy());
  await user.click(qb.getAllByRole('button',{name:'Join group'}).at(-1));
  dialog=within(qb.getByRole('dialog'));
  await user.type(dialog.getByLabelText('Group ID'),code.toLowerCase());
  await user.click(dialog.getByRole('button',{name:'Join group'}));
- await waitFor(()=>expect(qb.getByText('The shared shopping list')).toBeTruthy());
+ await waitFor(()=>expect(qb.getByRole('heading',{name:'Shopping list'})).toBeTruthy());
  await user.click(qb.getByRole('button',{name:'Group ID',exact:true}));
  expect(within(qb.getByRole('dialog')).getByLabelText('Group ID').value).toBe(code);
  expect(within(qb.getByRole('dialog')).getByRole('button',{name:'Copy group ID'})).toBeTruthy();
