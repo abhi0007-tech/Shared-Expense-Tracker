@@ -1,10 +1,15 @@
-import { test, expect, afterEach } from 'vitest';
+import { test, expect, afterEach, vi } from 'vitest';
 import { render, within, cleanup, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import TransactionHistory from '../components/TransactionHistory';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 test('month and type filters use transaction dates, preserve years, and show matching totals', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 3, 12));
   const expense = (id, title, day, amount) => ({
     id,
     title,
@@ -40,9 +45,8 @@ test('month and type filters use transaction dates, preserve years, and show mat
     ),
     q = within(view.container),
     user = userEvent.setup();
-  expect(q.getByText('November groceries')).toBeTruthy();
-  await user.selectOptions(q.getByLabelText('Year'), '2026');
-  await user.selectOptions(q.getByLabelText('Month'), '12');
+  expect(q.getByLabelText('Year').value).toBe('2026');
+  expect(q.getByLabelText('Month').value).toBe('12');
   expect(q.getByText('December coffee')).toBeTruthy();
   expect(q.getByText('Repayment recorded')).toBeTruthy();
   expect(q.queryByText('November groceries')).toBeNull();
@@ -51,6 +55,10 @@ test('month and type filters use transaction dates, preserve years, and show mat
   expect(q.getByText('Repayments in view').parentElement.textContent).toContain('100.00');
   expect(q.getByText('Transactions').parentElement.textContent).toContain('2');
   expect(view.container.querySelector('time').dateTime).toBe('2026-12-02');
+  await user.selectOptions(q.getByLabelText('Month'), '11');
+  expect(q.getByText('November groceries')).toBeTruthy();
+  expect(q.queryByText('December coffee')).toBeNull();
+  await user.selectOptions(q.getByLabelText('Month'), '12');
   await user.selectOptions(q.getByLabelText('Activity type'), 'expense');
   expect(q.queryByText('Repayment recorded')).toBeNull();
   await user.selectOptions(q.getByLabelText('Month'), '01');

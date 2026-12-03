@@ -3,8 +3,8 @@ import { History, Plus, Check, ShoppingBag, CalendarDays } from 'lucide-react';
 import { money } from '../utils/money';
 import { localDate, displayDate } from '../utils/dates';
 export default function TransactionHistory({ group, person, onAdd }) {
-  const [month, setMonth] = useState(''),
-    [year, setYear] = useState(''),
+  const [month, setMonth] = useState(() => localDate().slice(5, 7)),
+    [year, setYear] = useState(() => localDate().slice(0, 4)),
     [kind, setKind] = useState('all'),
     [period, setPeriod] = useState('month'),
     [exactDate, setExactDate] = useState(localDate),
