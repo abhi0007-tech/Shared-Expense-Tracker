@@ -1,0 +1,40 @@
+.sidebar .new-group {
+  margin-bottom: 8px;
+}
+.join-group {
+  color: #9ba8cc;
+  margin: 0 9px 28px;
+  font-size: 0.8rem;
+}
+.join-welcome {
+  margin-left: 10px;
+}
+.group-strip {
+  flex-wrap: wrap;
+}
+.join-code-input {
+  font-family: monospace;
+  font-size: 1.7rem;
+  letter-spacing: 7px;
+  text-align: center;
+  text-transform: uppercase;
+  background: #f6f6ff;
+  padding: 18px 12px;
+}
+.join-code-input::placeholder {
+  color: #a9aec8;
+}
+.join-code-input[readonly] {
+  color: #5557db;
+  font-weight: 700;
+}
+.page-heading > .group-id-button {
+  font-size: 0.875rem;
+  width: auto;
+  min-height: 44px;
+  padding: 11px 15px;
+  flex-shrink: 0;
+  color: #5557db;
+  border-color: #cfcef2;
+  background: #f1f0ff;
+}

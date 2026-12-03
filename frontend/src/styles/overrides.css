@@ -1,0 +1,108 @@
+/* Keep the workspace focused on forms, lists, and balances. */
+.auth-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 40px 20px;
+  background: #f3f5fa;
+}
+.auth-layout > .brand {
+  color: #24304a;
+  font-size: 1.25rem;
+}
+.auth-layout > .brand .brand-accent {
+  color: #596580;
+}
+.auth-form {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #13265606;
+}
+.auth-form > div {
+  width: 100%;
+  max-width: none;
+}
+.auth-form h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+.auth-form form {
+  margin-top: 26px;
+}
+.auth-form label {
+  font-size: 0.875rem;
+}
+.auth-form .auth-switch {
+  margin: 22px 0 0;
+}
+.sidebar .profile {
+  margin-top: auto;
+}
+.sidebar nav {
+  margin-bottom: 28px;
+}
+.page-heading h1,
+.section-heading h2 {
+  margin-bottom: 0;
+}
+.stat {
+  padding-top: 21px;
+  padding-bottom: 21px;
+}
+.stat:after {
+  display: none;
+}
+.welcome h1 {
+  font-size: 1.7rem;
+  margin-bottom: 26px;
+}
+.split-validation:empty {
+  margin: 0 0 20px;
+}
+@media (max-width: 800px) {
+  .sidebar .profile {
+    margin-top: 0;
+  }
+  .sidebar nav {
+    margin-bottom: 0;
+  }
+  .page-heading > .group-id-button {
+    margin-top: 0;
+  }
+  .stat {
+    padding: 16px 10px;
+  }
+  .stat strong {
+    font-size: clamp(0.9rem, 3.5vw, 1.15rem);
+  }
+  .stat > div > span {
+    font-size: 0.8rem;
+  }
+  .page-heading h1 {
+    font-size: 1.45rem;
+  }
+  .auth-form {
+    padding: 28px 24px;
+  }
+  .auth-layout {
+    padding: 28px 18px;
+  }
+  .join-welcome {
+    margin: 0 0 0 10px;
+  }
+}
+@media (max-width: 380px) {
+  .join-welcome {
+    margin: 12px 0 0;
+  }
+  .welcome .primary,
+  .welcome .secondary {
+    width: 100%;
+  }
+}

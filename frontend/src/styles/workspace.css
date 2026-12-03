@@ -1,0 +1,242 @@
+/* Shared Space: indigo workspace, navy navigation, and a clearer visual hierarchy. */
+.brand {
+  font-size: 1.15rem;
+  letter-spacing: -0.6px;
+  gap: 11px;
+  color: white;
+  white-space: nowrap;
+}
+.brand-accent {
+  font-weight: 500;
+  color: #bdc6e2;
+}
+.brand-mark {
+  width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  background: #7473ef;
+  transform: none;
+  box-shadow: 0 4px 15px #0002;
+}
+.sidebar {
+  width: 264px;
+  padding: 34px 22px 23px;
+  background: #111c35;
+  border: 0;
+  color: #c6d0e7;
+}
+.sidebar > .brand {
+  margin: 0 9px 49px;
+}
+.sidebar select {
+  background-color: #1c2946;
+  color: #e3e9f7;
+  border-color: #30405f;
+}
+.sidebar select option {
+  background: #1c2946;
+}
+.new-group {
+  color: #9ba8cc;
+  margin: 13px 9px 33px;
+}
+.nav-item {
+  color: #9aa8c8;
+  min-height: 48px;
+  border-radius: 10px;
+  padding: 15px 13px;
+}
+.nav-item.active {
+  background: #5557db;
+  color: white;
+  box-shadow: 0 7px 20px #0002;
+}
+.count {
+  background: #ffffff25;
+  color: white;
+  border-radius: 6px;
+}
+.profile {
+  border-color: #2b3954;
+}
+.profile .avatar {
+  background: #33425f;
+  color: #d0d8f0;
+  border-radius: 11px;
+}
+.profile strong {
+  color: #e1e7f6;
+}
+.profile small,
+.profile .icon-button {
+  color: #8392b6;
+}
+main {
+  margin-left: 264px;
+  width: calc(100% - 264px);
+}
+.topbar {
+  background: white;
+  height: 78px;
+  padding: 0 44px;
+}
+.sync {
+  background: #f4f6fc;
+  padding: 8px 11px;
+  border-radius: 7px;
+  color: #7a86a1;
+}
+.content {
+  padding: 43px 44px;
+}
+.card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #13265604;
+}
+.summary-grid {
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.stat {
+  padding: 25px 23px;
+  gap: 17px;
+  position: relative;
+  overflow: hidden;
+}
+.stat:after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  bottom: -32px;
+  width: 100px;
+  height: 100px;
+  border: 15px solid #f7f8fd;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.stat > div {
+  position: relative;
+  z-index: 1;
+}
+.stat strong {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+.stat strong small {
+  letter-spacing: 0;
+  font-size: 0.72rem;
+}
+.stat > div > span {
+  font-size: 0.875rem;
+}
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+}
+.primary,
+.secondary,
+.claim-button {
+  border-radius: 10px;
+  min-height: 44px;
+}
+.primary {
+  box-shadow: 0 4px 10px #5557db18;
+}
+.avatar {
+  border-radius: 12px;
+}
+.avatar-stack .avatar {
+  border-radius: 50%;
+  border-color: #f3f5fa;
+}
+.section-heading {
+  padding: 26px 28px;
+}
+.section-heading p {
+  font-size: 0.85rem;
+}
+.pill {
+  background: #efefff;
+  color: #7971cb;
+  border-radius: 6px;
+}
+.items {
+  padding: 0 12px;
+}
+.item {
+  padding: 22px 15px;
+  border-color: #edf0f7;
+}
+.item:last-child {
+  border-bottom: 0;
+}
+.item-art {
+  border-radius: 12px;
+  background: #fff2e6;
+  color: #c49c71;
+}
+.item:nth-child(3n + 2) .item-art {
+  background: #eff0ff;
+  color: #a09acb;
+}
+.item:nth-child(3n) .item-art {
+  background: #eaf5f3;
+  color: #79aca2;
+}
+.item-description strong {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.item-description small {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.claim-tag {
+  border-radius: 7px;
+  padding: 8px 11px;
+}
+.list-footer {
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 16px 16px;
+}
+.list-footer > span {
+  font-size: 0.85rem;
+}
+.modal {
+  border-radius: 20px;
+  box-shadow: 0 25px 100px #101b3833;
+}
+.modal-overlay {
+  background: #101b386e;
+  backdrop-filter: blur(5px);
+}
+.split-list {
+  border-radius: 11px;
+  background: #fcfcff;
+}
+.split-list label {
+  font-size: 0.875rem;
+}
+.balance-row strong,
+.history-row strong {
+  font-size: 0.95rem;
+}
+.balance-row small,
+.history-row small {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.form-hint {
+  font-size: 0.8rem !important;
+}
+.icon-button {
+  min-height: 36px;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline-color: #9098ff;
+}

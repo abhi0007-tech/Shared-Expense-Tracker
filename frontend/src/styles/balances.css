@@ -1,0 +1,57 @@
+/* Signed amounts always pair color with a label and a plus/minus sign. */
+.summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stat strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.balance-positive,
+.balance-amount.balance-positive {
+  color: #157347;
+}
+.balance-negative,
+.balance-amount.balance-negative {
+  color: #b42332;
+}
+.balance-neutral,
+.balance-amount.balance-neutral {
+  color: #596580;
+}
+.balance-row.balance-positive .avatar {
+  background: #e7f5ed;
+  color: #157347;
+}
+.balance-row.balance-negative .avatar {
+  background: #fcebed;
+  color: #b42332;
+}
+.balance-row > div > strong {
+  overflow-wrap: anywhere;
+}
+.balance-row .balance-amount {
+  font-variant-numeric: tabular-nums;
+}
+.other-balances {
+  background: #fafbff;
+}
+.other-balances h2 {
+  font-size: 0.9rem;
+  color: #596580;
+}
+@media (max-width: 1100px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .stat strong {
+    font-size: 1.25rem;
+  }
+  .balance-row .balance-amount {
+    margin-left: auto;
+  }
+  .balance-row .secondary {
+    margin-left: 47px;
+  }
+}

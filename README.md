@@ -135,13 +135,44 @@ Existing accounts keep their user IDs, password hashes, groups, and financial hi
 ## Project layout
 
 ```text
-backend/app/          API, models, database session, fictional seed
-backend/migrations/   Versioned PostgreSQL schema
-backend/tests/        Ordered integration and concurrency checks
-frontend/src/         Responsive React app and styles
-compose.yaml          Local PostgreSQL + production app
-render.yaml           Free-tier deployment Blueprint
-.github/workflows/    PostgreSQL CI
+backend/app/main.py          App composition, health endpoint, frontend serving
+backend/app/routers/         Account, group, shopping, and expense endpoints
+backend/app/services/        Expense validation, splits, writes, and balances
+backend/app/schemas.py       Validated API request bodies
+backend/app/dependencies.py  Authentication and group access dependencies
+backend/app/security.py      Password hashing and signed login tokens
+backend/app/models.py        SQLAlchemy database models
+backend/app/db.py            Database engine and sessions
+backend/app/seed.py          Optional fictional demo data
+backend/app/transfer.py      PostgreSQL data transfer utility
+backend/migrations/         Versioned PostgreSQL schema
+backend/tests/              Integration and concurrency checks
+frontend/src/main.jsx       React entry point
+frontend/src/App.jsx        Application layout and screen composition
+frontend/src/components/    Forms, dialogs, navigation, and feature views
+frontend/src/hooks/         Application state, mutations, and polling
+frontend/src/api/           HTTP client
+frontend/src/utils/         Money, dates, splits, and session storage
+frontend/src/styles/        Shared and feature styles, imported in order
+frontend/src/tests/         Component, refresh, and live API flow checks
+compose.yaml                Local PostgreSQL + production app
+render.yaml                 Free-tier deployment Blueprint
+.github/workflows/          PostgreSQL, formatting, and deployment-image CI
 ```
+
+## Maintaining the code
+
+Install Python development tools with `pip install -r backend/requirements-dev.txt`.
+Run `ruff check backend/app` and `ruff format --check backend/app` from the repository root.
+Use `ruff format backend/app` to format Python changes.
+
+Run `npm run format --prefix frontend` to format React, JavaScript, and CSS changes,
+or `npm run format:check --prefix frontend` to check without editing. CI checks both
+frontend and backend formatting alongside the existing behavior tests.
+
+Frontend tests live in `frontend/src/tests/` and import components directly, without
+mounting the application entry point. Run them with `npm test --prefix frontend` while
+the API is running. The live flow uses `http://127.0.0.1:8000` by default; set
+`TEST_API_URL` to use a separate API instance and disposable test database.
 
 MIT licensed. No payment processor is connected: repayments record transfers made outside the app.

@@ -1,0 +1,204 @@
+.history-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+  background: #fafbff;
+}
+.history-filters label {
+  margin: 0;
+  min-width: 165px;
+  flex: 1;
+}
+.history-filters .secondary {
+  min-height: 46px;
+}
+.history-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 23px 28px 15px;
+}
+.history-totals span {
+  display: block;
+  color: #7d88a0;
+  font-size: 0.875rem;
+}
+.history-totals strong {
+  display: block;
+  font-size: 1.3rem;
+  margin-top: 7px;
+  font-weight: 700;
+}
+.history-scope {
+  font-size: 0.8rem;
+  margin: 0;
+  padding: 0 28px 20px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 800px) {
+  .history-filters {
+    padding: 19px 17px;
+    gap: 12px;
+  }
+  .history-filters label {
+    min-width: 135px;
+  }
+  .history-totals {
+    padding: 21px 17px 15px;
+    gap: 9px;
+  }
+  .history-totals span {
+    font-size: 0.8rem;
+  }
+  .history-totals strong {
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+  .history-scope {
+    padding: 0 17px 18px;
+  }
+  .history-row time {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 800px) {
+  .sidebar .join-group {
+    display: none;
+  }
+  .group-strip {
+    gap: 10px;
+  }
+  .join-welcome {
+    margin: 12px 0 0;
+  }
+}
+.history-filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(180px, 1fr) auto;
+  gap: 16px;
+  background: #fafbff;
+}
+.history-filters label {
+  min-width: 0;
+  color: #596680;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.history-filters select {
+  min-height: 46px;
+  font-size: 0.875rem;
+  border-color: #dce2ee;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px #1b2a4b03;
+}
+.month-select-control {
+  position: relative;
+  display: block;
+  margin-top: 8px;
+}
+.month-select-control > svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #7774c7;
+  pointer-events: none;
+}
+.month-select-control > select {
+  margin-top: 0;
+  padding-left: 42px;
+  padding-right: 34px;
+  font-weight: 500;
+  color: #394668;
+}
+.history-filters > .secondary {
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  padding: 11px 18px;
+}
+@media (max-width: 800px) {
+  .history-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px 12px;
+  }
+  .history-filters > .secondary {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+  .month-select-control > select {
+    padding-left: 35px;
+    font-size: 0.875rem;
+  }
+  .month-select-control > svg {
+    left: 11px;
+    width: 16px;
+  }
+  .history-filters select {
+    padding-right: 27px;
+  }
+}
+@media (max-width: 380px) {
+  .history-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .history-filters > .secondary {
+    justify-self: stretch;
+  }
+}
+.history-filters.date-filter-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 14px;
+}
+.date-filter-grid input {
+  height: 46px;
+  min-width: 0;
+  font-size: 0.875rem;
+  color: #394668;
+  appearance: none;
+}
+.date-filter-wide {
+  grid-column: span 2;
+}
+.date-range-error {
+  margin: 0;
+  padding: 14px 28px;
+  color: #a1454d;
+  background: #feedef;
+  font-size: 0.875rem;
+}
+.date-filter-grid input[aria-invalid='true'] {
+  border-color: #c46c77;
+}
+@media (max-width: 1150px) {
+  .history-filters.date-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .date-filter-grid > .secondary {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+  .date-filter-wide {
+    grid-column: auto;
+  }
+}
+@media (max-width: 800px) {
+  .date-range-error {
+    padding: 14px 17px;
+  }
+  .date-filter-grid input {
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .history-filters.date-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .date-filter-grid > .secondary {
+    justify-self: stretch;
+  }
+}
