@@ -11,6 +11,12 @@
 - Database-transfer checks verify rollback on a failed share write, preservation of IDs/password hashes/shares, refusal to overwrite populated destinations, and ID sequences that allow new accounts after transfer.
 - The local application and `/api/health` respond successfully.
 
+## Verified on GitHub
+
+Repository: https://github.com/abhi0007-tech/Shared-Expense-Tracker
+
+The workflow run at https://github.com/abhi0007-tech/Shared-Expense-Tracker/actions/runs/47054877008 passed migrations, PostgreSQL tests, frontend installation/build, live React tests, deployment image build, and container startup checks for both `/api/health` and the app page.
+
 ## Prepared for deployment
 
 - A multistage Dockerfile builds React and serves it through FastAPI.
@@ -21,7 +27,6 @@
 
 ## Not yet verified
 
-- Docker image execution: the local Docker engine was unavailable.
 - Actual mobile viewport rendering and separate real-browser sessions: the browser access host was unavailable; the Windows fallback also stopped because it could not safely determine the current browser URL. DOM and HTTP integration tests do not replace visual browser checks.
 - Hosted deployment and remote database persistence: Render and Neon account connections are still required. No public application URL or migrated remote database has been verified.
 
