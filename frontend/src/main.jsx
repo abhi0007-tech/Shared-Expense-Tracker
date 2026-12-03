@@ -13,12 +13,37 @@ const saved = () => {try{return JSON.parse(sessionStorage.getItem('kulfi-session
 function App(){
  const [session,setSession]=useState(saved),[groups,setGroups]=useState([]),[gid,setGid]=useState(null),[group,setGroup]=useState(null),[tab,setTab]=useState('shopping'),[error,setError]=useState(''),[notice,setNotice]=useState(''),[modal,setModal]=useState(null),[busy,setBusy]=useState(false),[selected,setSelected]=useState([]),[online,setOnline]=useState(true);
  const currentGid=useRef(gid);currentGid.current=gid;
- async function api(path,method='GET',data){let res;try{res=await fetch('/api'+path,{method,headers:{'Content-Type':'application/json',...(session?{Authorization:'Bearer '+session.token}:{})},...(data?{body:JSON.stringify(data)}:{})});}catch{throw Error('Cannot reach Shared Space. Check your connection and try again.')}let result=await res.json();if(!res.ok)throw Error(typeof result.detail==='string'?result.detail:'Check the form and try again');return result;}
+ const refreshEpoch=useRef(0),refreshSequence=useRef(0),lastAppliedRefresh=useRef(0),pendingWrites=useRef(0);
+ async function api(path,method='GET',data){
+  const writing=method!=='GET';
+  if(writing){pendingWrites.current++;refreshEpoch.current++;}
+  try{
+   let res;try{res=await fetch('/api'+path,{method,cache:'no-store',headers:{'Content-Type':'application/json',...(session?{Authorization:'Bearer '+session.token}:{})},...(data?{body:JSON.stringify(data)}:{})});}catch{throw Error('Cannot reach Shared Space. Check your connection and try again.')}
+   const result=await res.json();if(!res.ok)throw Error(typeof result.detail==='string'?result.detail:'Check the form and try again');return result;
+  }finally{if(writing){pendingWrites.current--;refreshEpoch.current++;}}
+ }
  async function loadGroups(){const list=await api('/groups');setGroups(list);setGid(current=>current??list[0]?.id??null);}
- async function refresh(){if(!gid)return;const id=gid;const g=await api('/groups/'+id);if(currentGid.current===id){setGroup(g);setOnline(true);setSelected(s=>s.filter(i=>g.items.some(x=>x.id===i&&!x.bought)));}}
+ async function refresh(){
+  if(!gid||pendingWrites.current)return;
+  const id=gid,epoch=refreshEpoch.current,sequence=++refreshSequence.current;
+  const isCurrent=()=>currentGid.current===id&&refreshEpoch.current===epoch&&!pendingWrites.current&&sequence>lastAppliedRefresh.current;
+  try{
+   const g=await api('/groups/'+id);
+   // An older poll must never undo the fresh response fetched after a save.
+   if(isCurrent()){lastAppliedRefresh.current=sequence;setGroup(g);setOnline(true);setSelected(s=>s.filter(i=>g.items.some(x=>x.id===i&&!x.bought)));}
+  }catch(e){if(isCurrent())throw e;}
+ }
  useEffect(()=>{if(!session)return;let active=true;(async()=>{try{const invite=new URLSearchParams(location.search).get('invite');if(invite){const g=await api('/invites/'+encodeURIComponent(invite),'POST');if(active)setGid(g.id);history.replaceState({},'','/');setNotice('Group joined');}await loadGroups();}catch(e){setError(e.message)}})();return()=>{active=false}},[session]);
  useEffect(()=>{if(!session||session.user.username)return;let active=true;const token=session.token;api('/me').then(user=>{if(!active)return;setSession(current=>{if(current?.token!==token)return current;const next={...current,user};sessionStorage.setItem('kulfi-session',JSON.stringify(next));return next})}).catch(()=>{});return()=>{active=false}},[session?.token]);
- useEffect(()=>{if(!session||!gid)return;setGroup(null);refresh().catch(e=>setError(e.message));const t=setInterval(()=>refresh().catch(()=>setOnline(false)),3000);return()=>clearInterval(t)},[gid,session]);
+ useEffect(()=>{
+  if(!session||!gid)return;
+  refreshEpoch.current++;setGroup(null);refresh().catch(e=>setError(e.message));
+  const update=()=>refresh().catch(()=>setOnline(false));
+  const onVisible=()=>{if(document.visibilityState==='visible')update()};
+  const t=setInterval(update,3000);
+  window.addEventListener('focus',update);document.addEventListener('visibilitychange',onVisible);
+  return()=>{clearInterval(t);refreshEpoch.current++;window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',onVisible)};
+ },[gid,session]);
  async function perform(fn){setError('');setBusy(true);try{await fn();return true}catch(e){setError(e.message);return false}finally{setBusy(false)}}
  async function mutate(path,data,method='POST'){return perform(async()=>{await api('/groups/'+gid+path,method,data);await refresh()})}
  const netBalance=(group?.balances||[]).reduce((sum,b)=>sum+(b.to_id===session.user.id?b.amount:0)-(b.from_id===session.user.id?b.amount:0),0);
