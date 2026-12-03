@@ -76,9 +76,9 @@ test('two independent React sessions: signup, group ID join, polling, claim, pur
  fireEvent.change(dialog.getByLabelText('Date'),{target:{value:'2026-12-01'}});
  await user.click(dialog.getByRole('button',{name:'Record repayment'}));
  await waitFor(()=>expect(qb.queryByRole('dialog')).toBeNull());
- expect(qb.getAllByText('₹140.00').length).toBeGreaterThan(0);
+ expect(qb.getAllByText('-₹140.00').length).toBeGreaterThan(0);
  await user.click(qa.getByRole('button',{name:'Expenses & balances'}));
- await waitFor(()=>expect(qa.getAllByText('₹140.00').length).toBeGreaterThan(0),{timeout:6000});
+ await waitFor(()=>expect(qa.getAllByText('+₹140.00').length).toBeGreaterThan(0),{timeout:6000});
  await user.click(qa.getByRole('button',{name:'Activity'}));
  await user.selectOptions(qa.getByLabelText('Year'),'2026');
  await user.selectOptions(qa.getByLabelText('Month'),'11');
