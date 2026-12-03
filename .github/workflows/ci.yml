@@ -53,3 +53,26 @@ jobs:
               raise RuntimeError('API did not become healthy')
           PY
       - run: npm test --prefix frontend
+      - name: Build deployment image
+        run: docker build -t shared-space:ci .
+      - name: Verify deployment image
+        run: |
+          docker run -d --name shared-space-smoke --network host -e DATABASE_URL -e SECRET_KEY -e SEED_DEMO=false -e PORT=8001 shared-space:ci
+          python - <<'PY'
+          import time, httpx
+          for attempt in range(60):
+              try:
+                  client = httpx.Client(base_url='http://127.0.0.1:8001', timeout=3)
+                  client.get('/api/health').raise_for_status()
+                  page = client.get('/')
+                  page.raise_for_status()
+                  assert 'Shared Space' in page.text
+                  break
+              except httpx.HTTPError:
+                  time.sleep(1)
+          else:
+              raise RuntimeError('Deployment image did not become healthy')
+          PY
+      - name: Collect deployment image logs
+        if: failure()
+        run: docker logs shared-space-smoke || true
