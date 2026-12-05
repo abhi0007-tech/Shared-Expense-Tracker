@@ -2,6 +2,8 @@
 
 A mobile-friendly app for shared shopping, expenses, and repayments.
 
+[Open Shared Space on Render](https://shared-expense-tracker-3n6d.onrender.com/)
+
 **Built with:** React, FastAPI, SQLAlchemy, PostgreSQL, and Alembic.
 
 ## Features
@@ -11,27 +13,6 @@ A mobile-friendly app for shared shopping, expenses, and repayments.
 - Split bills equally, by percentage, or by exact amounts.
 - See what you owe in red and what you are owed in green.
 - Record repayments and filter activity by date, month, or year.
-
-## Run locally
-
-With Docker Desktop running:
-
-```sh
-cp .env.example .env
-```
-
-On PowerShell, use `Copy-Item .env.example .env` instead.
-Set `SECRET_KEY` in `.env` to a random value of at least 32 characters.
-You can generate one with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
-
-```sh
-docker compose up --build
-```
-
-Open [localhost:8000](http://localhost:8000). Saved data stays in the PostgreSQL volume.
-
-**Demo login:** `asha`, `rohan`, or `mira`, with password `shared-demo-2026`.
-Use fictional data. Set `SEED_DEMO=false` to start without demo accounts.
 
 ## Code structure
 
